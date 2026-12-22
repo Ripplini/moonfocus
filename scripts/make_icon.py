@@ -28,4 +28,4 @@ def make_icon(path: Path, size: int = 256) -> Path:
 
 if __name__ == "__main__":
     out = Path(__file__).resolve().parent.parent / "assets" / "icon.ico"
-    print(f"图标已生成：{make_icon(out)}")
+    print(f"icon generated: {make_icon(out)}")
