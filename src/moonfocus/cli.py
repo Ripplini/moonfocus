@@ -19,6 +19,15 @@ from .timer import Phase, PomodoroTimer
 from .web import serve
 
 
+def _ensure_utf8_stdio() -> None:
+    """Windows 控制台默认编码（cp1252/GBK）打不出中文和 emoji，先切到 UTF-8。"""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+
+
 def _load_pack(path: str | None) -> CharacterPack:
     try:
         return CharacterPack(path)
@@ -92,6 +101,7 @@ def default_args():
 
 
 def main(argv=None) -> int:
+    _ensure_utf8_stdio()
     if argv is None:
         argv = sys.argv[1:]
     if not argv:

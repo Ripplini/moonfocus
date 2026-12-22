@@ -5,6 +5,7 @@
 """
 
 import json
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -33,6 +34,7 @@ def draw(state: str, color, size: int = 256) -> Image.Image:
 
 
 def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     out = Path(__file__).parent / "demo-pack"
     out.mkdir(exist_ok=True)
     states = {}
