@@ -17,7 +17,20 @@ Compatible with MoonPack character packs.
 - 本地网页界面 + 终端计时两种模式
 - 加载 MoonPack 角色包目录；没有角色包时用内置示例角色
 
-## 安装
+## 下载（推荐）
+
+Windows 用户直接下载 exe，双击运行，不用装 Python：
+
+👉 [下载 MoonFocus.exe](https://github.com/Ripplini/moonfocus/releases/latest)
+
+双击后会自动打开浏览器进入番茄钟界面（http://127.0.0.1:8765），
+关掉黑色窗口即退出。
+
+Windows: just download `MoonFocus.exe` from
+[Releases](https://github.com/Ripplini/moonfocus/releases/latest) and
+double-click it. No Python needed; your browser opens automatically.
+
+## 开发者安装
 
 ```bash
 pip install git+https://github.com/Ripplini/moonfocus
@@ -31,7 +44,13 @@ cd moonfocus
 pip install .
 ```
 
-只需要 Python 3.10+ 和 Pillow。
+只需要 Python 3.10+ 和 Pillow。自己打包 exe：
+
+```bash
+pip install pyinstaller
+python scripts/make_icon.py
+pyinstaller moonfocus.spec   # 产物 dist/MoonFocus.exe
+```
 
 ## 使用
 

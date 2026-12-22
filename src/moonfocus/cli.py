@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import argparse
 import sys
+import threading
 import time
+import webbrowser
 
 from .pack import CharacterPack, PackError
 from .timer import Phase, PomodoroTimer
@@ -30,11 +32,15 @@ def _fmt(seconds: float) -> str:
     return f"{seconds // 60:02d}:{seconds % 60:02d}"
 
 
-def cmd_serve(args) -> int:
+def cmd_serve(args, open_browser=None) -> int:
     pack = _load_pack(args.pack)
     timer = PomodoroTimer(args.focus * 60, args.break_ * 60)
     server = serve(timer, pack, host=args.host, port=args.port)
-    print(f"MoonFocus 已启动：http://{args.host}:{args.port}（角色：{pack.name}）")
+    url = f"http://{args.host}:{args.port}"
+    print(f"MoonFocus 已启动：{url}（角色：{pack.name}）")
+    if getattr(args, "open_browser", False):
+        opener = open_browser or webbrowser.open
+        threading.Timer(0.5, opener, args=(url,)).start()
     print("按 Ctrl+C 退出。")
     try:
         server.serve_forever()
@@ -76,7 +82,21 @@ def cmd_check(args) -> int:
     return 0
 
 
+def default_args():
+    """无参数（双击 exe）时的默认行为：启动网页界面并打开浏览器。"""
+    return argparse.Namespace(
+        pack=None, focus=25, break_=5,
+        host="127.0.0.1", port=8765, open_browser=True,
+        func=cmd_serve,
+    )
+
+
 def main(argv=None) -> int:
+    if argv is None:
+        argv = sys.argv[1:]
+    if not argv:
+        args = default_args()
+        return args.func(args)
     parser = argparse.ArgumentParser(prog="moonfocus", description="MoonFocus · 角色陪伴版番茄钟")
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -89,6 +109,7 @@ def main(argv=None) -> int:
     add_common(p)
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--open-browser", action="store_true", help="启动后自动打开浏览器")
     p.set_defaults(func=cmd_serve)
 
     p = sub.add_parser("run", help="终端计时模式")
