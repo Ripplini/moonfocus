@@ -42,6 +42,7 @@ def _fmt(seconds: float) -> str:
 
 
 def cmd_serve(args, open_browser=None) -> int:
+    _ensure_utf8_stdio()
     pack = _load_pack(args.pack)
     timer = PomodoroTimer(args.focus * 60, args.break_ * 60)
     server = serve(timer, pack, host=args.host, port=args.port)
@@ -59,6 +60,7 @@ def cmd_serve(args, open_browser=None) -> int:
 
 
 def cmd_run(args) -> int:
+    _ensure_utf8_stdio()
     pack = _load_pack(args.pack)
     focus = args.focus_seconds if args.focus_seconds else args.focus * 60
     rest = args.break_seconds if args.break_seconds else args.break_ * 60
@@ -84,6 +86,7 @@ def cmd_run(args) -> int:
 
 
 def cmd_check(args) -> int:
+    _ensure_utf8_stdio()
     pack = _load_pack(args.pack)
     info = pack.describe()
     print(f"角色包 OK：{info['name']}（作者：{info['author'] or '未知'}）")
